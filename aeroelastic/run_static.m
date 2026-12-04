@@ -16,9 +16,13 @@ e_values = [0, 0.05, 0.10, 0.15, 0.20]; % Signed offsets [m], at p.V
 speed_values = [20, 30, 40, 50, 60]; % Speeds [m/s], at p.e
 
 export_dpi = 640;
-export_path = fullfile(fileparts(mfilename('fullpath')), 'static_comparisons.png');
+project_dir = fileparts(mfilename('fullpath'));
+output_dir = fullfile(project_dir, 'outputs');
+if ~exist(output_dir, 'dir'), mkdir(output_dir); endif
+export_path = fullfile(output_dir, 'static_comparisons.png');
 
-addpath(fileparts(mfilename('fullpath')));
+addpath(project_dir);
+addpath(fullfile(project_dir, '..', 'shared'));
 result = static_aeroelastic(p);
 fprintf('Illustrative parameters — replace with your own values.\n');
 fprintf('Dynamic pressure: %.6g Pa\n', result.q);
